@@ -38,36 +38,71 @@ const SHOP = [
     variants: [{ label: "Stamp only", sku: "mf-stamp" }, { label: "Stamp kit", sku: "mf-kit" }]
   },
   {
-    id: "ah", section: "linocut", title: "AHHHHH Stamp", tag: "Stamp",
-    img: "img/ah/1.jpg", alt: "Hand-carved screaming face stamp next to its teal print",
-    video: "img/video/ah.mp4",
-    variantImgs: { "ah-stamp": ["img/ah/1.jpg", "img/ah/2.jpg", "img/ah/3.jpg"], "ahhhhh": ["img/ah/kit.jpg"] },
-    specs: ["1 original hand-carved stamp, about 2 in (5 cm) tall", "Kit adds 1 mini ink pad (random color) + 5 blank sticker sheets", "Designed & carved by me"],
-    variants: [{ label: "Stamp only", sku: "ah-stamp" }, { label: "Stamp kit", sku: "ahhhhh" }]
+    id: "giant", section: "linocut", title: "Titan Postcard Series", tag: "Series of 7",
+    cover: "img/giant/cover-g6.jpg", shape: "8/9", img: "img/giant/cover-2.jpg", alt: "Hand-printed titan postcards",
+    gallery: ["img/giant/g1.jpg", "img/giant/g2.jpg", "img/giant/g3.jpg", "img/giant/g4.jpg", "img/giant/g5.jpg", "img/giant/g6.jpg", "img/giant/g7.jpg"],
+    // The set and the envelope show their own photos (a video can be in the list too).
+    variantImgs: {
+      "giant-set": ["img/giant/set-7-bw.jpg", "img/giant/cover-2.jpg"],
+      "giant-env": ["img/video/g7.mp4", "img/giant/g7-env-closed.jpg", "img/giant/g7-env-open.jpg", "img/giant/g7.jpg"]
+    },
+    versionImgs: { "Signed Print": "img/giant/signed-back.jpg", "Postcard": "img/giant/postcard-back.jpg" },
+    whole: ["img/giant/g1-sym.jpg", "img/giant/g2-sym.jpg", "img/giant/g3-sym.jpg", "img/giant/g4-sym.jpg", "img/giant/g5-sym.jpg", "img/giant/g6-hand.jpg"], // mirrored pairs: show both sides
+    desc: "Seven titans so far, each carved and printed by hand. The full series will be nine faces, and I'm still carving the last two. Follow @ci278ci to see the new ones first.",
+    specs: ["Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Plain cardstock (some photos show an earlier batch on speckled paper)", "About 4 × 4.5 in (10 × 11.5 cm)", "Mail it in an envelope to keep the print safe", "Envelope version: No.7 printed across a kraft envelope, with a second print hidden under the flap"],
+    designImgs: { "No.1": "img/giant/g1.jpg", "No.2": "img/giant/g2.jpg", "No.3": "img/giant/g3.jpg", "No.4": "img/giant/g4.jpg", "No.5": "img/giant/g5.jpg", "No.6": "img/giant/g6.jpg", "No.7": "img/giant/g7.jpg" },
+    designVideo: { "No.1": "img/video/g1.mp4", "No.2": "img/video/g2-v2.mp4", "No.3": "img/video/g3.mp4", "No.4": "img/video/g4.mp4", "No.5": "img/video/g5.mp4", "No.6": "img/video/g6.mp4", "No.7": "img/video/g7.mp4" },
+    designGallery: { "No.1": ["img/giant/g1.jpg", "img/giant/g1-sym.jpg"], "No.2": ["img/giant/g2.jpg", "img/giant/g2-sym.jpg"], "No.3": ["img/giant/g3.jpg", "img/giant/g3-sym.jpg"], "No.4": ["img/giant/g4.jpg", "img/giant/g4-sym.jpg"], "No.5": ["img/giant/g5.jpg", "img/giant/g5-sym.jpg"], "No.6": ["img/giant/g6.jpg", "img/giant/g6-hand.jpg"], "No.7": ["img/giant/g7.jpg"] },
+    variants: [{ label: "Single", sku: "giant-pc" }, { label: "All seven", sku: "giant-set" }, { label: "All nine", soon: "Titan Postcards, all nine" }],
+    // Designs still being carved: shown greyed out next to the others.
+    soonDesigns: ["No.8", "No.9"],
+    // Third choice next to Signed Print / Postcard. Add more designs here when their envelopes are ready
+    // (each needs its own item in catalog.json).
+    envelope: { "No.7": "giant-env" }
+  },
+  {
+    id: "ghost-shark", section: "linocut", title: "Ghost Shark Print", tag: "Print",
+    cover: "img/ocean/cover.jpg", img: "img/ocean/fish-blue.jpg", alt: "Hand-printed long-nosed ghost shark, white lines on blue",
+    variantImgs: { "fish-blue": ["img/ocean/fish-blue.jpg", "img/ocean/signed-back.jpg", "img/ocean/postcard-back.jpg"], "fish-silver": ["img/ocean/silver-front.jpg", "img/ocean/silver-signed.jpg"] },
+    whole: ["img/ocean/fish-blue.jpg", "img/ocean/silver-front.jpg", "img/ocean/silver-signed.jpg", "img/ocean/signed-back.jpg", "img/ocean/postcard-back.jpg"],
+    desc: "A long-nosed ghost shark from the deep sea, carved and printed by hand.",
+    specs: ["Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Blue ink on off-white paper, or raised silver on black paper", "Blue: about 5.9 × 3.9 in (15 × 10 cm), signed print or postcard, same price", "Silver on black: about 5.5 × 3.4 in (14 × 8.6 cm), signed print only, printed after you order"],
+    versionsTitle: "Blue comes in two versions, same price",
+    versionImgs: { "Signed Print": "img/ocean/signed-back.jpg", "Postcard": "img/ocean/postcard-back.jpg" },
+    variants: [{ label: "Blue", sku: "fish-blue" }, { label: "Silver on black", sku: "fish-silver", fixed: { version: "Signed Print" }, note: "Printed by hand after you order" }]
+  },
+  {
+    id: "strange-lab", section: "linocut", title: "Strange Laboratory Series", tag: "Series of 3",
+    cover: "img/slab/cover-1.jpg", shape: "2/3", img: "img/slab/1.jpg", alt: "Strange Laboratory linocut print of a figure in a gas mask and suit, wrapped in a long hose",
+    gallery: ["img/slab/2.jpg", "img/slab/3.jpg"],
+    whole: ["img/slab/1.jpg", "img/slab/2.jpg", "img/slab/3.jpg"],
+    desc: "Notes from a laboratory that shouldn't exist. Three experiments so far, each one its own print. Pick the one you want.",
+    specs: ["001 The Greatest Invention, black, image about 2.6 × 5.9 in (6.5 × 15 cm)", "002 The Neural Gentleman, black, image about 2.6 × 5.9 in (6.5 × 15 cm)", "003 The Brain in a Vat, blue, image about 3.9 × 5.9 in (10 × 15 cm)", "Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Price is for one print"],
+    designImgs: { "001": "img/slab/1.jpg", "002": "img/slab/2.jpg", "003": "img/slab/3.jpg" },
+    designVideo: { "001": "img/video/slab1.mp4", "002": "img/video/slab2.mp4", "003": "img/video/slab3.mp4" },
+    designGallery: { "001": ["img/slab/1.jpg"], "002": ["img/slab/2.jpg"], "003": ["img/slab/3.jpg"] },
+    variants: [{ label: "One print", sku: "lab-print" }]
+  },
+  {
+    id: "triple-eye-girl", section: "linocut", title: "Triple Eye Girl Envelope", tag: "Envelope",
+    cover: "img/self/brain.jpg", shape: "4/5", img: "img/self/brain.jpg", alt: "Kraft envelope printed with a three-eyed girl; the flap is lifted like the top of the head, showing a red brain",
+    video: "img/video/self.mp4",
+    gallery: ["img/self/closed.jpg", "img/self/lift.jpg"],
+    whole: ["img/self/brain.jpg", "img/self/closed.jpg", "img/self/lift.jpg"],
+    desc: "I made myself into a stamp. Lift the flap and my head opens up, with a red brain inside.",
+    specs: ["Hand-carved and printed by me, one at a time", "Black portrait printed across the flap, hidden red print underneath", "Kraft envelope with my logo stamp", "Each one varies slightly"],
+    variants: [{ label: "Envelope", sku: "self-env" }]
   },
   {
     id: "snake", section: "linocut", title: "Snake Postcard", tag: "Postcard",
-    img: "img/snake/cover.jpg", alt: "Hand-printed snake postcard, white lines on black",
+    cover: "img/snake/cover.jpg", shape: "5/7", img: "img/snake/cover.jpg", alt: "Hand-printed snake postcard, white lines on black",
     video: "img/video/snake.mp4",
     gallery: ["img/snake/detail-1.jpg", "img/snake/detail-2.jpg", "img/snake/detail-3.jpg"],
     versionImgs: { "Signed Print": "img/snake/signed-back.jpg", "Postcard": "img/snake/postcard-back.jpg" },
     whole: ["img/snake/cover.jpg", "img/snake/detail-2.jpg", "img/snake/detail-3.jpg"], // shown uncropped
     desc: "A coiled snake carved in fine white lines on black. Printed by hand, one at a time.",
-    specs: ["Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Cardstock with shimmering gold flecks", "About 4 × 6 in (10 × 15 cm), standard postcard size"],
+    specs: ["Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Plain cardstock (some photos show an earlier batch on speckled paper)", "About 4 × 6 in (10 × 15 cm), standard postcard size"],
     variants: [{ label: "Single", sku: "snake-pc" }]
-  },
-  {
-    id: "giant", section: "linocut", title: "Giant Postcards", tag: "Postcard",
-    img: "img/giant/cover-2.jpg", alt: "Hand-printed giant face postcards",
-    gallery: ["img/giant/g1.jpg", "img/giant/g2.jpg", "img/giant/g3.jpg", "img/giant/g4.jpg", "img/giant/g5.jpg"],
-    versionImgs: { "Signed Print": "img/giant/signed-back.jpg", "Postcard": "img/giant/postcard-back.jpg" },
-    whole: ["img/giant/g1-sym.jpg", "img/giant/g2-sym.jpg", "img/giant/g3-sym.jpg", "img/giant/g4-sym.jpg", "img/giant/g5-sym.jpg"], // mirrored pairs: show both sides
-    desc: "Five giant faces, each carved and printed by hand. The full series will be nine faces, and I'm still carving the rest. Follow @ci278ci to see the new ones first.",
-    specs: ["Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Cardstock with shimmering gold flecks", "About 4 × 4.5 in (10 × 11.5 cm)", "Mail it in an envelope to keep the print safe"],
-    designImgs: { "No.1": "img/giant/g1.jpg", "No.2": "img/giant/g2.jpg", "No.3": "img/giant/g3.jpg", "No.4": "img/giant/g4.jpg", "No.5": "img/giant/g5.jpg" },
-    designVideo: { "No.1": "img/video/g1.mp4", "No.2": "img/video/g2-v2.mp4", "No.3": "img/video/g3.mp4", "No.4": "img/video/g4.mp4", "No.5": "img/video/g5.mp4" },
-    designGallery: { "No.1": ["img/giant/g1.jpg", "img/giant/g1-sym.jpg"], "No.2": ["img/giant/g2.jpg", "img/giant/g2-sym.jpg"], "No.3": ["img/giant/g3.jpg", "img/giant/g3-sym.jpg"], "No.4": ["img/giant/g4.jpg", "img/giant/g4-sym.jpg"], "No.5": ["img/giant/g5.jpg", "img/giant/g5-sym.jpg"] },
-    variants: [{ label: "Single", sku: "giant-pc" }, { label: "All five", sku: "giant-set" }]
   },
   {
     id: "gnome", section: "linocut", title: "Gnome Bookmark", tag: "Bookmark",
@@ -77,14 +112,33 @@ const SHOP = [
     // Tapping an option jumps to its photo in the gallery (still swipeable).
     pickAt: { "Red": "img/gnome/red-2.jpg", "Green": "img/gnome/green.jpg", "Red & green": "img/gnome/red-green.jpg", "Set of three": "img/gnome/1.jpg" },
     whole: ["img/gnome/red-2.jpg", "img/gnome/green.jpg", "img/gnome/red-green.jpg"],
-    desc: "A grumpy little gnome printed from two carved blocks on flecked paper, tied with twine.",
-    specs: ["Hand-pulled two-block linocut, printed one at a time by hand", "Each print varies slightly", "Cardstock with shimmering gold flecks", "About 2 × 6 in (5 × 15 cm), twine tie", "Signed with name and logo stamp on the back"],
+    desc: "A grumpy little gnome printed from two carved blocks, tied with twine.",
+    specs: ["Hand-pulled two-block linocut, printed one at a time by hand", "Each print varies slightly", "Plain cardstock (some photos show an earlier batch on speckled paper)", "About 2 × 6 in (5 × 15 cm), twine tie", "Signed with name and logo stamp on the back"],
     variants: [
       { label: "Red", sku: "gnome-single", fixed: { color: "Red" } },
       { label: "Green", sku: "gnome-single", fixed: { color: "Green" } },
       { label: "Red & green", sku: "gnome-rg" },
       { label: "Set of three", sku: "gnome-set" }
     ]
+  },
+  {
+    id: "three-faces", section: "linocut", title: "Three Faces Print", tag: "Print",
+    cover: "img/triad/cover.jpg", shape: "7/9", img: "img/triad/cover.jpg", alt: "Hand-printed linocut of a three-faced horned figure",
+    variantImgs: { "triad-black": ["img/triad/cover.jpg", "img/video/triad.mp4"], "triad-gold": ["img/triad/gold.jpg", "img/triad/gold-detail.jpg", "img/video/triad.mp4"] },
+    whole: ["img/triad/cover.jpg", "img/triad/gold.jpg"],
+    desc: "One body, three faces, two pairs of horns. Printed in black, or in raised metallic gold that changes as you tilt it.",
+    specs: ["Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Gold version: embossing powder melted by hand, so the lines are raised and shiny", "Paper about 8.3 × 11.7 in (21 × 29.7 cm), A4 size"],
+    variants: [{ label: "Black", sku: "triad-black" }, { label: "Raised gold", sku: "triad-gold" }]
+  },
+  {
+    id: "get-home-safely", section: "linocut", title: "Everyone Deserves to Get Home Safely Poster", tag: "Poster",
+    cover: "img/subway/cover.jpg", shape: "3/4", img: "img/subway/1.jpg", alt: "Linocut poster of a crowded subway car with the words Everyone deserves to get home safely",
+    video: "img/video/subway.mp4",
+    gallery: ["img/subway/detail.jpg"],
+    whole: ["img/subway/1.jpg"],
+    desc: "A crowded subway car, a girl carrying a Christmas tree home, and one simple wish.",
+    specs: ["Hand-pulled linocut, printed one at a time by hand", "Each print varies slightly", "Black ink on white paper", "Paper about 8.3 × 11.7 in (21 × 29.7 cm), A4 size"],
+    variants: [{ label: "Poster", sku: "subway-print" }]
   },
   {
     id: "half-alive", section: "others", title: "Half Alive", tag: "Ceramic",
@@ -171,6 +225,80 @@ function blindTotals(cart) {
   const b = CAT.blindBox, bundles = Math.floor(n / b.bundleSize), rest = n % b.bundleSize;
   return { n, total: bundles * b.bundlePrice + rest * b.each, full: n * b.each };
 }
+// Where the visitor is: the country they picked, else the one the checkout server sees, else US.
+// "us" free · "intl" flat price · "etsy" sold through Etsy (UK, EU) · "no" can't ship. Lists are in catalog.json.
+const SHIP_KEY = "sc_ship_to";
+let GEO = "";
+const isCountry = c => /^[A-Z]{2}$/.test(c || "") && !["XX", "T1"].includes(c);
+async function loadGeo() {
+  // Owner preview: add ?country=GB to any page to see it as a visitor from that country.
+  const q = (new URLSearchParams(location.search).get("country") || "").toUpperCase();
+  try {
+    if (isCountry(q)) { localStorage.removeItem(SHIP_KEY); sessionStorage.setItem("sc_geo", q); }
+    GEO = sessionStorage.getItem("sc_geo") || "";
+  } catch (_) { if (isCountry(q)) GEO = q; }
+  if (GEO || !CHECKOUT_URL) return;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 1500);
+  try {
+    const d = await (await fetch(CHECKOUT_URL.replace(/\/$/, "") + "/geo", { signal: ctl.signal })).json();
+    if (isCountry(d.country)) { GEO = d.country; sessionStorage.setItem("sc_geo", GEO); }
+  } catch (_) {}
+  clearTimeout(t);
+}
+function shipTo() {
+  let c = ""; try { c = localStorage.getItem(SHIP_KEY) || ""; } catch (_) {}
+  return c || GEO || "US";
+}
+function shipKind(c = shipTo()) {
+  const n = CAT?.shipping?.intl;
+  return c === "US" ? "us" : n?.countries.includes(c) ? "intl" : n?.etsy?.includes(c) ? "etsy" : "no";
+}
+const REGION = new Intl.DisplayNames(["en"], { type: "region" });
+const countryName = c => { try { return c === "ZZ" ? "Another country" : c === "HK" ? "Hong Kong" : REGION.of(c); } catch (_) { return c; } };
+// Name inside a sentence: "the UK", "the Netherlands", "your country".
+const inCountry = c => ({ US: "the US", GB: "the UK", ZZ: "your country" })[c] || (["NL", "PH", "AE", "DO", "BS", "MV"].includes(c) ? "the " : "") + countryName(c);
+function canBuy(sku) { const k = shipKind(); return k === "us" || (k === "intl" && !(CAT.items[sku] || uniqueItem(sku))?.usOnly); }
+const buyBtn = (sku, attr, cls = "btn") => canBuy(sku)
+  ? `<button class="${cls}" type="button" ${attr}>Add to cart</button>`
+  : `<button class="${cls}" type="button" disabled>Not available in ${esc(inCountry(shipTo()))}</button>`;
+function shipOptions() {
+  const cur = shipTo(), n = CAT.shipping?.intl || {}, by = l => (l || []).map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
+  const opt = ([c, t]) => `<option value="${c}"${c === cur ? " selected" : ""}>${esc(t)}</option>`;
+  const other = shipKind() === "no" && cur !== "ZZ" ? [[cur, countryName(cur)]] : [];
+  return opt(["US", "United States"]) + `<optgroup label="Ships internationally">${by(n.countries).map(opt).join("")}</optgroup>
+    <optgroup label="Through Etsy">${by(n.etsy).map(opt).join("")}</optgroup>
+    <optgroup label="Not available yet">${[...other, ["ZZ", "Another country"]].map(opt).join("")}</optgroup>`;
+}
+function shipSelect() { return `<label class="ship-to"><span>Ship to</span><select id="ship-to">${shipOptions()}</select></label>`; }
+// One line that says whether, and for how much, things ship to the visitor. sku = say it for that item.
+function placeText(sku) {
+  const c = shipTo(), k = shipKind(), n = CAT.shipping?.intl || {}, it = sku && (CAT.items[sku] || uniqueItem(sku)), at = esc(inCountry(c));
+  if (k === "us") return "<b>Free US shipping</b>";
+  if (it?.usOnly) return `<b>US only.</b> I can't ship this piece to ${at}.`;
+  if (k === "intl") return `<b>Ships to ${at}</b> · flat ${money(n.flat)} per order`;
+  if (k === "etsy") {
+    if (it?.noEtsy) return `<b>Not available in ${at} yet.</b>`;
+    return n.etsyUrl ? `<b>Shopping from ${at}?</b> Order from my <a href="${esc(n.etsyUrl)}" target="_blank" rel="noopener">Etsy shop →</a>` : `<b>Shopping from ${at}?</b> I can't ship there from this site. Coming to my Etsy soon.`;
+  }
+  return `<b>Sorry, I can't ship to ${at} yet.</b>`;
+}
+function renderPlace() {
+  document.querySelectorAll("[data-place]").forEach(el => {
+    el.className = "place " + shipKind();
+    el.innerHTML = `<span>${placeText(el.dataset.place)}</span><label>Change country<select aria-label="Change country">${shipOptions()}</select></label>`;
+    el.querySelector("select").addEventListener("change", e => setPlace(e.target.value));
+  });
+  const list = $("#ship-list");
+  if (list) list.textContent = CAT.shipping.intl.countries.map(countryName).sort((a, b) => a.localeCompare(b)).join(", ");
+}
+function setPlace(c) {
+  try { localStorage.setItem(SHIP_KEY, c); } catch (_) { GEO = c; }
+  if (PAGE === "shop") renderShop();
+  if (PAGE === "etchings") renderEtchings();
+  if (PAGE === "custom") renderRecarves();
+  if (PAGE === "product") renderProduct();
+  renderPlace(); renderDrawer();
+}
 function cartTotals(cart = readCart()) {
   let sub = 0, full = 0;
   for (const l of cart) {
@@ -184,8 +312,12 @@ function cartTotals(cart = readCart()) {
   sub = Math.round(sub * 100) / 100;
   const sh = CAT.shipping || { freeOver: 0, flat: 0 };
   const boxed = cart.some(l => CAT.items[l.sku]?.box);
-  const ship = sub > 0 && sub < sh.freeOver ? (boxed && sh.box ? sh.box : sh.flat) : 0;
-  return { sub, ship, toFree: Math.round((sh.freeOver - sub) * 100) / 100, save: Math.round((full - sub) * 100) / 100, bb };
+  const kind = shipKind(), intl = kind === "intl", away = kind === "etsy" || kind === "no";
+  const ship = away ? 0 : intl ? (sub > 0 ? sh.intl.flat : 0) : sub > 0 && sub < sh.freeOver ? (boxed && sh.box ? sh.box : sh.flat) : 0;
+  // Items that can't go to the chosen country (the sculpture is US only). Blind boxes only go out with something else.
+  const blocked = intl ? cart.map(l => CAT.items[l.sku]).filter(it => it?.usOnly).map(it => it.name) : [];
+  const onlyBlind = cart.length > 0 && cart.every(l => CAT.items[l.sku]?.kind === "blind");
+  return { sub, ship, intl, away, blocked, onlyBlind, toFree: Math.round((sh.freeOver - sub) * 100) / 100, save: Math.round((full - sub) * 100) / 100, bb };
 }
 
 // "Nov 14" from an ISO date in catalog.json, in New York time.
@@ -225,9 +357,10 @@ function openDrawer() { renderDrawer(); $("#drawer").hidden = false; $("#scrim")
 function closeDrawer() { $("#drawer").hidden = true; $("#scrim").hidden = true; }
 function renderCartCount() { const n = readCart().reduce((a, l) => a + l.qty, 0); const el = $("#cart-count"); if (el) el.textContent = n; }
 
-function lineImg(sku) {
-  const s = SHOP.find(p => p.variants.some(v => v.sku === sku));
-  if (s) return s.img;
+function lineImg(sku, opts) {
+  const s = SHOP.find(p => p.variants.some(v => v.sku === sku) || Object.values(p.envelope || {}).includes(sku));
+  if (s && opts?.design && s.designImgs?.[opts.design]) return s.designImgs[opts.design];
+  if (s) return s.variantImgs?.[sku]?.find(i => !i.endsWith(".mp4")) || s.cover || s.img;
   const r = RECARVES.find(x => x.sku === sku);
   if (r) return r.imgs[0];
   if (sku === "bb-sticker" || sku === "bb-mini") return "img/blind-box.jpg";
@@ -238,7 +371,7 @@ function addOns(cart) {
   const have = new Set(cart.map(l => l.sku));
   const picks = [
     { sku: "bb-mini", label: "Mystery Mini Print", add: true },
-    { sku: "giant-pc", label: "Giant Postcard", href: "product/index.html#giant" },
+    { sku: "giant-pc", label: "Titan Postcard", href: "product/index.html#giant" },
     { sku: "gnome-single", label: "Gnome Bookmark", href: "product/index.html#gnome" },
     { sku: "snake-pc", label: "Snake Postcard", href: "product/index.html#snake" }
   ].filter(x => CAT.items[x.sku] && !have.has(x.sku)).slice(0, 3);
@@ -257,7 +390,7 @@ function renderDrawer() {
     if (!it || it.kind === "blind") return "";
     const opts = Object.entries(l.opts || {}).map(([k, v]) => `${OPTION_LABEL[k] || k}: ${v}`).join(" · ");
     return `<div class="line">
-      ${imgTag(lineImg(l.sku), it.name)}
+      ${imgTag(lineImg(l.sku, l.opts), it.name)}
       <div><b>${esc(it.name)}</b>${opts ? `<small>${esc(opts)}</small>` : ""}${it.kind === "custom" ? "<small>Made to order · 1–2 weeks</small>" : ""}
         <small>${it.kind === "unique" ? "One of one" : qtyCtl(i, l.qty)}
         <button class="rm" type="button" data-rm="${i}">Remove</button></small></div>
@@ -284,15 +417,20 @@ function renderDrawer() {
   const ready = !!CHECKOUT_URL;
   foot.innerHTML = cart.length ? `
     ${t.save > 0 ? `<div class="sum save"><span>You save</span><span>−${money(t.save)}</span></div>` : ""}
-    <div class="sum"><span>Shipping (US)</span><span>${t.ship ? money(t.ship) : "Free"}</span></div>
-    ${t.ship ? `<p class="hint" style="margin:0">Add ${money(t.toFree)} more for free US shipping</p>${addOns(cart)}` : ""}
+    ${shipSelect()}
+    <div class="sum"><span>Shipping</span><span>${t.away ? "Not available" : t.ship ? money(t.ship) : "Free"}</span></div>
+    ${t.away ? `<p class="ship-note">${placeText(cart.every(l => CAT.items[l.sku]?.noEtsy) ? cart[0].sku : "")}</p>` : t.intl ? `<p class="ship-note">Your country may charge import duty or tax on delivery. That part is paid by you.</p>` : ""}
+    ${t.onlyBlind && !t.away ? `<p class="hint" style="margin:0">Blind boxes ship together with another item. Add any print or stamp to check out.</p>` : ""}
+    ${t.blocked.length ? `<p class="hint" style="margin:0">I can't ship this to your country yet: ${esc(t.blocked.join(", "))}. Please remove it to check out.</p>` : ""}
+    ${t.ship && !t.intl ? `<p class="hint" style="margin:0">Add ${money(t.toFree)} more for free US shipping</p>${addOns(cart)}` : ""}
     <div class="sum total"><span>Total</span><span>${money(t.sub + t.ship)}</span></div>
-    <button class="btn" id="checkout" type="button"${ready ? "" : " disabled"}>${ready ? "Checkout" : "Checkout opens soon"}</button>
+    <button class="btn" id="checkout" type="button"${ready && !t.blocked.length && !t.away && !t.onlyBlind ? "" : " disabled"}>${ready ? "Checkout" : "Checkout opens soon"}</button>
     <p class="hint" id="checkout-msg"></p>` : "";
   body.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.q; setQty(i, readCart()[i].qty + +b.dataset.d); }));
   body.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => setQty(+b.dataset.rm, 0)));
   [body, foot].forEach(el => el.querySelectorAll("[data-add-blind]").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.addBlind))));
   $("#checkout")?.addEventListener("click", checkout);
+  $("#ship-to")?.addEventListener("change", e => setPlace(e.target.value));
 }
 async function checkout() {
   const btn = $("#checkout"), msg = $("#checkout-msg");
@@ -301,7 +439,7 @@ async function checkout() {
   try {
     const r = await fetch(CHECKOUT_URL.replace(/\/$/, "") + "/checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: readCart(), returnUrl: location.origin + location.pathname })
+      body: JSON.stringify({ items: readCart(), country: shipTo(), returnUrl: location.origin + location.pathname })
     });
     const d = await r.json();
     if (!r.ok || !d.url) throw new Error(d.error || "Checkout could not start.");
@@ -364,12 +502,25 @@ function tickBanner() {
 function renderShop() {
   renderOriginals();
   const host = $("#products-linocut");
-  if (host) host.innerHTML = SHOP.filter(p => p.section === "linocut").map(productTile).join("") + customTile();
+  if (host) wall(host, [...SHOP.filter(p => p.section === "linocut").map(p => [productTile(p)]), [customTile()]]);
   renderBlindStrip();
   renderEtchBlocks();
 }
+// Tiles of different heights without gaps, in reading order: left to right, 2 columns on phones, 4 on desktop.
+const WIDE = matchMedia("(min-width: 760px)");
+function wall(host, tiles) {
+  const draw = () => {
+    const cols = Array.from({ length: WIDE.matches ? 4 : 2 }, () => ({ html: "" }));
+    tiles.forEach(([html], i) => { cols[i % cols.length].html += html; });
+    host.classList.add("wall-cols");
+    host.innerHTML = cols.map(c => `<div class="col">${c.html}</div>`).join("");
+  };
+  draw(); WIDE.onchange = draw;
+}
+// `cover` = photo made for the grid (falls back to img); `shape` = width/height of its tile (square if missing).
 // Small tile for the 2-column grid: photo, name, price. Taps open the product page.
 function tilePrice(p) {
+  p = { ...p, variants: p.variants.filter(v => !v.soon) };
   if (p.variants.every(v => shipFor(v.sku) && !shipFor(v.sku).open)) return `<span class="sold-tag">Sold out</span>`;
   if (p.variants.length === 1) return priceHTML(p.variants[0].sku);
   const min = Math.min(...p.variants.map(v => unitPrice(v.sku)));
@@ -377,13 +528,13 @@ function tilePrice(p) {
 }
 function productTile(p) {
   return `<a class="pcard" href="${ROOT}product/index.html#${esc(p.id)}">
-    <div class="pimg">${imgTag(p.img, p.alt, p.whole?.includes(p.img) ? "whole" : "")}<span class="tag">${esc(p.tag)}</span></div>
+    <div class="pimg"${p.shape ? ` style="aspect-ratio:${p.shape}"` : ""}>${imgTag(p.cover || p.img, p.alt, !p.cover && p.whole?.includes(p.img) ? "whole" : "")}<span class="tag">${esc(p.tag)}</span></div>
     <b>${esc(p.title)}</b>${tilePrice(p)}</a>`;
 }
 // Extra tile after the products: leads to the Custom page.
 function customTile() {
   return `<a class="pcard" href="${ROOT}custom/index.html">
-    <div class="pimg"><img src="${ROOT}img/custom-cover.jpg" alt="Custom hand-carved stamps" loading="lazy"><span class="tag">Custom</span></div>
+    <div class="pimg"><img src="${ROOT}img/custom-cover-2.jpg" alt="Custom hand-carved stamps" loading="lazy"><span class="tag">Custom</span></div>
     <b>Custom stamp / Re-carve a design</b><span class="price"><span class="from">from</span><span class="now">$40</span></span></a>`;
 }
 function renderEtchBlocks() {
@@ -414,26 +565,31 @@ function renderProduct() {
         <p class="label">${esc(p.tag)}</p>
         <h1>${esc(p.title)}</h1>
         <p class="hm-badge">100% handmade</p>
+        <div data-place="${esc(p.variants[0].sku)}"></div>
         <div class="foot" data-foot></div>
         ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
         <ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-        <p class="note-line">Free US shipping on orders over $40 · ships within 1 week</p>
+        <p class="note-line">Sent within 1 week</p>
       </div>
     </div>
     ${hasVersion ? `<div class="pd-versions">
-      <h2 class="sub">Two versions, same price</h2>
+      <h2 class="sub">${p.versionsTitle || (p.envelope ? "Three versions" : "Two versions, same price")}</h2>
       <div class="versions">
         <div class="version">${VI["Signed Print"] ? `<img src="${esc(ROOT + VI["Signed Print"])}" alt="Back of a signed print with logo stamp, name and date" loading="lazy">` : `<div class="ph-box">Photo coming</div>`}
           <div><h3>Signed Print</h3><p>Back signed with my name, date and logo stamp. Packed in a clear sleeve. Limited stock.</p></div></div>
         <div class="version">${VI["Postcard"] ? `<img src="${esc(ROOT + VI["Postcard"])}" alt="Hand-printed postcard back" loading="lazy">` : `<div class="ph-box">Photo coming<br>postcard back</div>`}
           <div><h3>Postcard</h3><p>Hand-printed postcard back, ready to write on and mail. Signed in pencil on the front.</p></div></div>
+        ${p.envelope ? Object.entries(p.envelope).map(([d, sku]) => `<div class="version"><img src="${esc(ROOT + p.variantImgs[sku].find(i => !i.endsWith(".mp4")))}" alt="Titan face printed across a kraft envelope" loading="lazy">
+          <div><h3>Envelope · ${esc(d)}</h3><p>Printed by hand across a kraft envelope. Lift the flap and there's another print hiding inside. ${esc(d)} only for now, more are on the way.</p></div></div>`).join("") : ""}
       </div></div>` : ""}
     <div class="pd-more"><h2 class="sub">You may also like</h2>
-      <div class="tiles">${SHOP.filter(x => x.id !== p.id && x.section === "linocut").slice(0, 4).map(productTile).join("")}</div></div>`;
+      <div class="tiles" data-more></div></div>`;
+  wall(host.querySelector("[data-more]"), SHOP.filter(x => x.id !== p.id && x.section === "linocut").slice(0, 4).map(x => [productTile(x)]));
   setupCard(p, host.querySelector("[data-foot]"), host.querySelector("[data-photo]"));
+  renderPlace();
 }
 // Waitlist form shown when stamps are paused: saves the email with the checkout server.
-function wireNotify(root, product) {
+function wireNotify(root, product, done = "I'll email you when they're back.") {
   const f = root.querySelector("[data-notify]"), msg = root.querySelector("[data-notify-msg]");
   f.addEventListener("submit", async e => {
     e.preventDefault();
@@ -442,7 +598,7 @@ function wireNotify(root, product) {
       const r = await fetch(CHECKOUT_URL.replace(/\/$/, "") + "/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: f.querySelector("input").value, product }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || "");
-      f.outerHTML = `<p class="stock-left"><b>You're on the list!</b> I'll email you when they're back.</p>`;
+      f.outerHTML = `<p class="stock-left"><b>You're on the list!</b> ${esc(done)}</p>`;
     } catch (err) { msg.textContent = err.message || "Something went wrong. Please DM @ci278ci."; btn.disabled = false; }
   });
 }
@@ -455,14 +611,17 @@ function setupCard(p, foot, photoEl) {
   function showPhoto() {
     const ver = state.opts.version, des = state.opts.design;
     const cur = p.variants[state.v];
-    let set = p.variantImgs?.[cur.sku] || [p.img, ...(p.gallery || [])].filter(Boolean), tag = p.tag;
-    if (state.last === "version" && ver && VI[ver]) { set = [VI[ver]]; tag = ver; }
+    const env = state.env && p.envelope?.[des];
+    let set = (env && p.variantImgs[env]) || p.variantImgs?.[cur.sku] || [p.img, ...(p.gallery || [])].filter(Boolean), tag = p.tag;
+    if (env) tag = "Envelope";
+    else if (state.last === "version" && ver && VI[ver]) { set = [VI[ver]]; tag = ver; }
     else if (des && p.designGallery?.[des] && CAT.items[cur.sku]?.options?.design && state.last !== "variant") { set = p.designGallery[des]; tag = des; }
     // Reveal video goes first (the chosen design's own clip when there is one). Not on the kit photos.
-    const vid = state.last === "version" ? null : (des && set === p.designGallery?.[des] ? p.designVideo?.[des] : p.video);
+    const vid = env || state.last === "version" ? null : (des && set === p.designGallery?.[des] ? p.designVideo?.[des] : p.video);
     if (vid && !(p.variantImgs?.[cur.sku] && (cur.sku.endsWith("kit") || /kit/i.test(cur.label || "")))) set = [vid, ...set];
     // Tapping an option (e.g. Red) jumps to its photo; found after the video is added so the position is right.
     const at = state.jump && p.pickAt?.[cur.label] ? Math.max(0, set.indexOf(p.pickAt[cur.label])) : -1;
+    const back = state.jump && at < 0; // tapping Single, All seven… always starts at the first photo again
     state.jump = false;
     const key = set.join("|") + tag;
     if (key !== shown) {
@@ -470,23 +629,46 @@ function setupCard(p, foot, photoEl) {
       photo.innerHTML = (set.length ? carousel(set, p.title, p.whole) : `<div class="ph-box">Photo coming</div>`) + `<span class="tag">${esc(tag)}</span>`;
       wireCarousels(photo);
     }
-    if (at >= 0) { const t = photo.querySelector(".car-track"); if (t) t.scrollLeft = at * t.clientWidth; }
+    if (at >= 0 || back) { const t = photo.querySelector(".car-track"); if (t) t.scrollLeft = Math.max(0, at) * t.clientWidth; }
+  }
+  const variantChips = () => p.variants.length < 2 ? "" : `<div class="pick"><span>Choose</span><div class="chips">${p.variants.map((x, i) =>
+    `<button type="button" class="chip" data-v="${i}" aria-pressed="${i === state.v}">${esc(x.label)}<span class="p">${x.soon ? "Coming soon" : money(unitPrice(x.sku))}</span></button>`).join("")}</div></div>`;
+  function wireVariants() {
+    foot.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { state.v = +b.dataset.v; state.env = false; state.last = "variant"; state.jump = true; draw(); }));
+  }
+  // Not for sale yet: leave an email instead of adding to cart.
+  function drawSoon(v) {
+    foot.innerHTML = variantChips() + `<p class="stock-left"><b>Coming soon</b> · No.8 and No.9 are being carved</p>
+      <p class="muted" style="margin:0">Want the full series of nine? Leave your email and I'll tell you the day the complete set is out.</p>
+      <form class="notify" data-notify><input type="email" required placeholder="you@email.com" aria-label="Your email" autocomplete="email"><button class="btn" type="submit">Notify me</button></form>
+      <p class="hint" data-notify-msg></p>`;
+    wireVariants();
+    wireNotify(foot, v.soon, "I'll email you when all nine are out.");
   }
   function draw() {
     showPhoto();
-    const v = p.variants[state.v], it = CAT.items[v.sku];
+    const pv = p.variants[state.v];
+    if (pv.soon) return drawSoon(pv);
+    // "Envelope" is a choice next to the versions, but it is its own item with its own price.
+    const env = state.env && p.envelope?.[state.opts.design];
+    const v = env && CAT.items[pv.sku].options?.design ? { ...pv, sku: env } : pv, base = CAT.items[pv.sku];
+    const it = env && v !== pv ? { ...CAT.items[env], options: base.options } : base;
     const optKeys = Object.keys(it.options || {}).filter(k => !(v.fixed && k in v.fixed));
     let html = "";
-    if (p.variants.length > 1) html += `<div class="pick"><span>Choose</span><div class="chips">${p.variants.map((x, i) =>
-      `<button type="button" class="chip" data-v="${i}" aria-pressed="${i === state.v}">${esc(x.label)}<span class="p">${money(unitPrice(x.sku))}</span></button>`).join("")}</div></div>`;
+    html += variantChips();
+    // Only one version exists: show it as already picked.
+    if (v.fixed?.version) html += `<div class="pick"><span>${OPTION_LABEL.version || "Version"}: <b>${esc(v.fixed.version)}</b></span><div class="chips"><span class="chip" aria-pressed="true">${esc(v.fixed.version)}</span></div></div>`;
+    if (v.note) html += `<p class="stock-left">${v.note}</p>`;
     for (const k of optKeys) {
       const vals = it.options[k];
       if (k === "design") {
         html += `<div class="pick"><span>${OPTION_LABEL[k]}: <b>${esc(state.opts[k] || "pick one")}</b></span><div class="thumbs">${vals.map(val =>
-          `<button type="button" class="thumb" data-o="${k}" data-val="${esc(val)}" aria-pressed="${state.opts[k] === val}">${p.designImgs?.[val] ? `<img src="${esc(ROOT + p.designImgs[val])}" alt="${esc(val)}">` : `<div class="ph-box">${esc(val)}</div>`}<small>${esc(val)}</small></button>`).join("")}</div></div>`;
+          `<button type="button" class="thumb" data-o="${k}" data-val="${esc(val)}" aria-pressed="${state.opts[k] === val}">${p.designImgs?.[val] ? `<img src="${esc(ROOT + p.designImgs[val])}" alt="${esc(val)}">` : `<div class="ph-box">${esc(val)}</div>`}<small>${esc(val)}</small></button>`).join("")}${(p.soonDesigns || []).map(d => `<div class="thumb soon"><div class="ph-box">Coming soon</div><small>${esc(d)}</small></div>`).join("")}</div></div>`;
       } else {
-        html += `<div class="pick"><span>${OPTION_LABEL[k] || k}: <b>${esc(state.opts[k] || "pick one")}</b></span><div class="chips">${vals.map(val =>
-          `<button type="button" class="chip" data-o="${k}" data-val="${esc(val)}" aria-pressed="${state.opts[k] === val}">${esc(val)}</button>`).join("")}</div></div>`;
+        const envs = k === "version" && base.options.design ? Object.keys(p.envelope || {}) : [];
+        html += `<div class="pick"><span>${OPTION_LABEL[k] || k}: <b>${esc((envs.length && v !== pv ? "Envelope" : state.opts[k]) || "pick one")}</b></span><div class="chips">${vals.map(val =>
+          `<button type="button" class="chip" data-o="${k}" data-val="${esc(val)}" aria-pressed="${state.opts[k] === val}">${esc(val)}</button>`).join("")}${envs.map(d =>
+          `<button type="button" class="chip" data-env="${esc(d)}" aria-pressed="${v !== pv}">Envelope<span class="p">${esc(d)} only · ${money(unitPrice(p.envelope[d]))}</span></button>`).join("")}</div></div>`;
       }
     }
     if (it.kind === "unique" && SOLD.has(v.sku)) {
@@ -508,12 +690,19 @@ function setupCard(p, foot, photoEl) {
     }
     html += `<div class="buyrow">${priceHTML(v.sku)}
       ${it.kind === "unique" ? "" : `<span class="qty"><button type="button" data-qd="-1" aria-label="Less">−</button><output>${state.qty}</output><button type="button" data-qd="1" aria-label="More">+</button></span>`}</div>
-      <button class="btn" type="button" data-add>Add to cart</button>${ship ? `<p class="stock-left"><b>Ships within ${ship.weeks} week${ship.weeks > 1 ? "s" : ""}</b> · made to order</p><p class="muted" style="margin:0;font-size:14px">Each stamp is carved by hand after you order. I'll email you when it ships.</p>` : ""}<p class="hint" data-hint></p>`;
+      ${buyBtn(v.sku, "data-add")}${ship ? `<p class="stock-left"><b>Ships within ${ship.weeks} week${ship.weeks > 1 ? "s" : ""}</b> · made to order</p><p class="muted" style="margin:0;font-size:14px">Each stamp is carved by hand after you order. I'll email you when it ships.</p>` : ""}<p class="hint" data-hint></p>`;
     foot.innerHTML = html;
-    foot.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { state.v = +b.dataset.v; state.last = "variant"; state.jump = true; draw(); }));
-    foot.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => { state.opts[b.dataset.o] = b.dataset.val; state.last = b.dataset.o; draw(); }));
+    wireVariants();
+    foot.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      state.opts[b.dataset.o] = b.dataset.val; state.last = b.dataset.o;
+      if (b.dataset.o === "version" || !p.envelope?.[state.opts.design]) state.env = false;
+      draw();
+    }));
+    // Envelope picks its design too, since only some designs have one.
+    foot.querySelectorAll("[data-env]").forEach(b => b.addEventListener("click", () => { state.env = true; state.opts.design = b.dataset.env; delete state.opts.version; state.last = "env"; draw(); }));
     foot.querySelectorAll("[data-qd]").forEach(b => b.addEventListener("click", () => { state.qty = Math.max(1, Math.min(left ?? 10, 10, state.qty + +b.dataset.qd)); draw(); }));
-    foot.querySelector("[data-add]").addEventListener("click", () => {
+    foot.querySelector("[data-add]")?.addEventListener("click", () => {
+      if (v !== pv) { addToCart(v.sku, {}, state.qty); return; }
       const missing = optKeys.filter(k => !state.opts[k]);
       if (missing.length) { foot.querySelector("[data-hint]").textContent = "Please choose " + missing.map(k => (OPTION_LABEL[k] || k).toLowerCase()).join(" and ") + " first."; return; }
       const opts = { ...(v.fixed || {}) }; optKeys.forEach(k => opts[k] = state.opts[k]);
@@ -528,8 +717,8 @@ function renderBlindStrip() {
   host.innerHTML = `<div class="blind">
     <img src="${ROOT}img/blind-box.jpg" alt="Small red hand-printed mini prints spread on a desk" loading="lazy">
     <div><p class="label">Handmade blind box</p><h3>A little surprise</h3>
-      <p class="muted" style="margin:0">Every one is printed by hand and you won't know which design you get. $${b.each} each, or any ${b.bundleSize} for $${b.bundlePrice}. Mix and match.</p>
-      <div class="rows">${BLIND.map(x => `<div class="row"><span><b>${esc(x.title)}</b> <span class="muted">· ${money(b.each)}</span></span><button class="btn small" type="button" data-blind="${x.sku}">Add to cart</button></div>`).join("")}</div>
+      <p class="muted" style="margin:0">Every one is printed by hand and you won't know which design you get. $${b.each} each, or any ${b.bundleSize} for $${b.bundlePrice}. Mix and match. Add-on only: they ship together with another item.</p>
+      <div class="rows">${BLIND.map(x => `<div class="row"><span><b>${esc(x.title)}</b> <span class="muted">· ${money(b.each)}</span></span>${buyBtn(x.sku, `data-blind="${x.sku}"`, "btn small")}</div>`).join("")}</div>
     </div></div>`;
   host.querySelectorAll("[data-blind]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.blind)));
 }
@@ -562,7 +751,7 @@ function renderEtchings() {
         <div class="etch-info">
           <p class="label">Etching · one of one</p>
           <h1>${esc(ps.title)} <span class="ed">${esc(print.title)}</span></h1>
-          ${sold ? `<p class="sold-tag">Sold</p>` : print.price ? `<div class="buyrow"><span class="price"><span class="now">${money(print.price)}</span></span></div><button class="btn" type="button" data-etch="${esc(print.sku)}">Add to cart</button>`
+          ${sold ? `<p class="sold-tag">Sold</p>` : print.price ? `<div class="buyrow"><span class="price"><span class="now">${money(print.price)}</span></span></div>${buyBtn(print.sku, `data-etch="${esc(print.sku)}"`)}`
             : `<p class="price-soon">Price coming soon</p><a class="btn ghost" href="${DM}" target="_blank" rel="noopener">DM @ci278ci to ask</a>`}
           <p class="desc">${esc(ps.blurb)}</p>
           <p class="note-line">Print ${esc(print.title)} of the edition. Ships flat in a rigid envelope. Not part of the sale.</p>
@@ -639,11 +828,13 @@ function wireCarousels(root) {
 /* ===== CUSTOM PAGE: recarve existing designs ===== */
 const RECARVES = [
   // Photos: the carved block, then its print mirrored to match the block, then the print.
-  { sku: "recarve-giant-1", title: "Giant No.1", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g1-block.jpg", "img/giant/g1-sym.jpg", "img/giant/g1.jpg"] },
-  { sku: "recarve-giant-2", title: "Giant No.2", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g2-block.jpg", "img/giant/g2-sym.jpg", "img/giant/g2.jpg"] },
-  { sku: "recarve-giant-3", title: "Giant No.3", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g3-block.jpg", "img/giant/g3-sym.jpg", "img/giant/g3.jpg"] },
-  { sku: "recarve-giant-4", title: "Giant No.4", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g4-block.jpg", "img/giant/g4-sym.jpg", "img/giant/g4.jpg"] },
-  { sku: "recarve-giant-5", title: "Giant No.5", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g5-block.jpg", "img/giant/g5-sym.jpg", "img/giant/g5.jpg"] },
+  { sku: "recarve-giant-1", title: "Titan No.1", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g1-block.jpg", "img/giant/g1-sym.jpg", "img/giant/g1.jpg"] },
+  { sku: "recarve-giant-2", title: "Titan No.2", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g2-block.jpg", "img/giant/g2-sym.jpg", "img/giant/g2.jpg"] },
+  { sku: "recarve-giant-3", title: "Titan No.3", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g3-block.jpg", "img/giant/g3-sym.jpg", "img/giant/g3.jpg"] },
+  { sku: "recarve-giant-4", title: "Titan No.4", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g4-block.jpg", "img/giant/g4-sym.jpg", "img/giant/g4.jpg"] },
+  { sku: "recarve-giant-5", title: "Titan No.5", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g5-block.jpg", "img/giant/g5-sym.jpg", "img/giant/g5.jpg"] },
+  { sku: "recarve-giant-6", title: "Titan No.6", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g6-block.jpg", "img/giant/g6.jpg"] },
+  { sku: "recarve-giant-7", title: "Titan No.7", size: "4 × 4.5 in (10 × 11.5 cm)", imgs: ["img/giant/g7-block.jpg", "img/giant/g7.jpg"] },
 ];
 // Each re-carve also has its own detail page: product/index.html#recarve-giant-1
 function recarveProduct(r) {
@@ -652,7 +843,7 @@ function recarveProduct(r) {
     img: r.imgs[0], gallery: r.imgs.slice(1), whole: r.imgs.filter(i => i.includes("-sym")),
     alt: `${r.title} carved stamp block`,
     desc: "I carve a brand-new block of this design just for you. You get the stamp itself, so you can print it as many times as you like.",
-    specs: ["Hand-carved rubber stamp, made to order", `About ${r.size}`, "Photos: the block, the print mirrored to match the block, then the print", "Made to order in 1–2 weeks · leave me a note at checkout"],
+    specs: ["Hand-carved rubber stamp, made to order", `About ${r.size}`, r.imgs.length > 2 ? "Photos: the block, the print mirrored to match the block, then the print" : "Photos: the block, then its print", "Made to order in 1–2 weeks · leave me a note at checkout"],
     variants: [{ label: "Stamp", sku: r.sku }]
   };
 }
@@ -666,7 +857,7 @@ function renderRecarves() {
     <div class="row"><a class="tlink" href="${ROOT}product/index.html#${r.sku}"><b>${esc(r.title)}</b></a><span class="p">${money(CAT.items[r.sku].price)}</span></div>
     ${r.size ? `<div class="muted" style="font-size:.85em">${esc(r.size)}</div>` : ""}
     <a class="tlink more" href="${ROOT}product/index.html#${r.sku}">See details →</a>
-    <button class="btn small" type="button" data-recarve="${r.sku}">Add to cart</button></div>`).join("");
+    ${buyBtn(r.sku, `data-recarve="${r.sku}"`, "btn small")}</div>`).join("");
   wireCarousels(host);
   host.querySelectorAll(".tile").forEach((t, i) => t.querySelector(".car-track").addEventListener("click", () => { location.href = `${ROOT}product/index.html#${RECARVES[i].sku}`; }));
   host.querySelectorAll("[data-recarve]").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.recarve)));
@@ -744,8 +935,12 @@ function wireCopy() {
   wireCopy();
   try { await loadCatalog(); } catch (e) { console.error("catalog", e); return; }
   if (new URLSearchParams(location.search).get("paid") === "1") { writeCart([]); toast("Thank you! Your order is in."); history.replaceState(null, "", location.pathname); }
+  // Drop products that left the shop from old carts, so checkout is never blocked by something the cart can't show.
+  const cart0 = readCart(), kept = cart0.filter(l => CAT.items[l.sku] || uniqueItem(l.sku));
+  if (kept.length !== cart0.length) writeCart(kept);
   renderCartCount();
-  if (["shop", "etchings", "product", "portfolio"].includes(PAGE)) await loadSold();
+  await Promise.all([loadGeo(), ["shop", "etchings", "product", "portfolio"].includes(PAGE) && loadSold()]);
+  renderPlace();
   if (PAGE === "shop") renderShop();
   if (PAGE === "etchings") { renderEtchings(); addEventListener("hashchange", () => { renderEtchings(); scrollTo(0, 0); }); }
   if (PAGE === "originals") renderOriginals();

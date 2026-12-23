@@ -6,9 +6,66 @@
     "off": 0.15
   },
   "shipping": {
-    "freeOver": 40,
-    "flat": 3,
-    "box": 6
+    "freeOver": 0,
+    "flat": 0,
+    "box": 0,
+    "intl": {
+      "flat": 15,
+      "countries": [
+        "CA",
+        "MX",
+        "CH",
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG",
+        "HK",
+        "TW",
+        "MY",
+        "TH",
+        "VN",
+        "ID",
+        "IN",
+        "IL",
+        "TR",
+        "BR",
+        "CL",
+        "CO",
+        "PE"
+      ],
+      "etsy": [
+        "GB",
+        "IE",
+        "FR",
+        "DE",
+        "NL",
+        "BE",
+        "LU",
+        "AT",
+        "ES",
+        "PT",
+        "IT",
+        "DK",
+        "SE",
+        "FI",
+        "PL",
+        "CZ",
+        "SK",
+        "HU",
+        "SI",
+        "HR",
+        "RO",
+        "BG",
+        "GR",
+        "EE",
+        "LV",
+        "LT",
+        "MT",
+        "CY"
+      ],
+      "etsyUrl": ""
+    }
   },
   "blindBox": {
     "each": 5,
@@ -18,8 +75,7 @@
   "items": {
     "mf-stamp": {
       "name": "Middle Finger Mini Stamp",
-      "price": 23.9,
-      "salePrice": 19.9,
+      "price": 39,
       "sale": true,
       "kind": "product",
       "box": true,
@@ -27,34 +83,15 @@
     },
     "mf-kit": {
       "name": "Middle Finger Mini Stamp Kit",
-      "price": 28.9,
-      "salePrice": 23.9,
+      "price": 48,
       "sale": true,
       "kind": "product",
       "box": true,
       "stockGroup": "mf"
     },
-    "ah-stamp": {
-      "name": "AHHHHH Stamp",
-      "price": 45,
-      "sale": true,
-      "kind": "product",
-      "salePrice": 37.9,
-      "box": true,
-      "stockGroup": "ah"
-    },
-    "ahhhhh": {
-      "name": "AHHHHH Stamp Kit",
-      "price": 49.9,
-      "sale": true,
-      "kind": "product",
-      "salePrice": 41.9,
-      "box": true,
-      "stockGroup": "ah"
-    },
     "snake-pc": {
       "name": "Snake Postcard",
-      "price": 18,
+      "price": 28,
       "sale": true,
       "kind": "product",
       "options": {
@@ -65,8 +102,8 @@
       }
     },
     "giant-pc": {
-      "name": "Giant Postcard",
-      "price": 14,
+      "name": "Titan Postcard",
+      "price": 24,
       "sale": true,
       "kind": "product",
       "options": {
@@ -75,17 +112,20 @@
           "No.2",
           "No.3",
           "No.4",
-          "No.5"
+          "No.5",
+          "No.6",
+          "No.7"
         ],
         "version": [
           "Signed Print",
           "Postcard"
         ]
-      }
+      },
+      "noEtsy": true
     },
     "giant-set": {
-      "name": "Giant Postcards, all five",
-      "price": 52,
+      "name": "Titan Postcards, all seven",
+      "price": 118,
       "sale": true,
       "kind": "product",
       "options": {
@@ -94,11 +134,25 @@
           "Postcard"
         ]
       },
-      "compareAt": 70
+      "compareAt": 168,
+      "noEtsy": true
+    },
+    "giant-env": {
+      "name": "Titan Postcard (No.7 · Envelope)",
+      "price": 32,
+      "sale": true,
+      "kind": "product",
+      "noEtsy": true
+    },
+    "self-env": {
+      "name": "Triple Eye Girl Envelope",
+      "price": 32,
+      "sale": true,
+      "kind": "product"
     },
     "gnome-single": {
       "name": "Gnome Bookmark",
-      "price": 12,
+      "price": 16,
       "sale": true,
       "kind": "product",
       "options": {
@@ -110,16 +164,70 @@
     },
     "gnome-rg": {
       "name": "Gnome Bookmark, red & green",
-      "price": 16,
+      "price": 20,
       "sale": true,
       "kind": "product"
     },
     "gnome-set": {
       "name": "Gnome Bookmarks, set of three",
-      "price": 36,
+      "price": 48,
       "sale": true,
       "kind": "product",
-      "compareAt": 40
+      "compareAt": 52
+    },
+    "lab-print": {
+      "name": "Strange Laboratory Print",
+      "price": 28,
+      "sale": true,
+      "kind": "product",
+      "options": {
+        "design": [
+          "001",
+          "002",
+          "003"
+        ]
+      }
+    },
+    "fish-blue": {
+      "name": "Ghost Shark Print, blue",
+      "price": 24,
+      "sale": true,
+      "kind": "product",
+      "options": {
+        "version": [
+          "Signed Print",
+          "Postcard"
+        ]
+      }
+    },
+    "fish-silver": {
+      "name": "Ghost Shark Print, silver on black",
+      "price": 45,
+      "sale": true,
+      "kind": "product",
+      "options": {
+        "version": [
+          "Signed Print"
+        ]
+      }
+    },
+    "triad-black": {
+      "name": "Three Faces Print, black",
+      "price": 45,
+      "sale": true,
+      "kind": "product"
+    },
+    "triad-gold": {
+      "name": "Three Faces Print, raised gold",
+      "price": 65,
+      "sale": true,
+      "kind": "product"
+    },
+    "subway-print": {
+      "name": "Everyone Deserves to Get Home Safely Poster",
+      "price": 45,
+      "sale": true,
+      "kind": "product"
     },
     "bb-sticker": {
       "name": "Blind Box: Mystery Sticker",
@@ -134,46 +242,68 @@
       "kind": "blind"
     },
     "recarve-giant-1": {
-      "name": "Re-carved stamp: Giant No.1",
-      "price": 200,
+      "name": "Re-carved stamp: Titan No.1",
+      "price": 250,
       "sale": false,
       "kind": "custom",
-      "box": true
+      "box": true,
+      "noEtsy": true
     },
     "recarve-giant-2": {
-      "name": "Re-carved stamp: Giant No.2",
-      "price": 100,
+      "name": "Re-carved stamp: Titan No.2",
+      "price": 250,
       "sale": false,
       "kind": "custom",
-      "box": true
+      "box": true,
+      "noEtsy": true
     },
     "recarve-giant-3": {
-      "name": "Re-carved stamp: Giant No.3",
+      "name": "Re-carved stamp: Titan No.3",
       "price": 200,
       "sale": false,
       "kind": "custom",
-      "box": true
+      "box": true,
+      "noEtsy": true
     },
     "recarve-giant-4": {
-      "name": "Re-carved stamp: Giant No.4",
+      "name": "Re-carved stamp: Titan No.4",
       "price": 140,
       "sale": false,
       "kind": "custom",
-      "box": true
+      "box": true,
+      "noEtsy": true
     },
     "recarve-giant-5": {
-      "name": "Re-carved stamp: Giant No.5",
+      "name": "Re-carved stamp: Titan No.5",
       "price": 200,
       "sale": false,
       "kind": "custom",
-      "box": true
+      "box": true,
+      "noEtsy": true
+    },
+    "recarve-giant-6": {
+      "name": "Re-carved stamp: Titan No.6",
+      "price": 300,
+      "sale": false,
+      "kind": "custom",
+      "box": true,
+      "noEtsy": true
+    },
+    "recarve-giant-7": {
+      "name": "Re-carved stamp: Titan No.7",
+      "price": 200,
+      "sale": false,
+      "kind": "custom",
+      "box": true,
+      "noEtsy": true
     },
     "half-alive": {
       "name": "Half Alive, ceramic sculpture",
       "price": 650,
       "sale": false,
       "kind": "unique",
-      "box": true
+      "box": true,
+      "usOnly": true
     }
   },
   "etchings": [
@@ -844,28 +974,38 @@
     ],
     "linocut": [
       {
-        "title": "Giant No.1",
+        "title": "Titan No.1",
         "img": "img/giant/g1.jpg",
         "link": "product/index.html#giant"
       },
       {
-        "title": "Giant No.2",
+        "title": "Titan No.2",
         "img": "img/giant/g2.jpg",
         "link": "product/index.html#giant"
       },
       {
-        "title": "Giant No.3",
+        "title": "Titan No.3",
         "img": "img/giant/g3.jpg",
         "link": "product/index.html#giant"
       },
       {
-        "title": "Giant No.4",
+        "title": "Titan No.4",
         "img": "img/giant/g4.jpg",
         "link": "product/index.html#giant"
       },
       {
-        "title": "Giant No.5",
+        "title": "Titan No.5",
         "img": "img/giant/g5.jpg",
+        "link": "product/index.html#giant"
+      },
+      {
+        "title": "Titan No.6",
+        "img": "img/giant/g6.jpg",
+        "link": "product/index.html#giant"
+      },
+      {
+        "title": "Titan No.7",
+        "img": "img/giant/g7.jpg",
         "link": "product/index.html#giant"
       },
       {
@@ -896,7 +1036,7 @@
       {
         "title": "AHHHHH Stamp",
         "img": "img/ah/1.jpg",
-        "link": "product/index.html#ah"
+        "link": "index.html#linocut"
       }
     ],
     "etchingExtra": {

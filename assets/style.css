@@ -116,6 +116,7 @@ section:first-of-type { border-top: 0 }
 .thumb small { font: 500 11px var(--mono) }
 .thumb[aria-pressed="true"] { border-color: var(--red) }
 .thumb[aria-pressed="true"] small { color: var(--red) }
+.thumb.soon { cursor: default; opacity: .6; text-align: center }
 .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
 .price { white-space: nowrap; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 8px }
 .price .now { font: 400 24px var(--display); color: var(--red) }
@@ -262,6 +263,9 @@ section[id] { scroll-margin-top: 80px }
 /* 2-column product tiles (4 on desktop) */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px }
 @media (min-width: 760px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px } }
+.tiles.wall-cols { align-items: start }
+.tiles .col { display: grid; gap: 22px; min-width: 0 }
+@media (min-width: 760px) { .tiles .col { gap: 30px } }
 .pcard { display: grid; gap: 4px; align-content: start; text-decoration: none; min-width: 0 }
 .pcard .pimg { position: relative; aspect-ratio: 1/1; border-radius: 4px; overflow: hidden; background: var(--rubber); margin-bottom: 4px }
 .pcard .pimg img, .pcard .pimg .ph-box { width: 100%; height: 100%; object-fit: cover; display: block }
@@ -400,3 +404,15 @@ a.print:hover b { color: var(--red) }
 .handmade-line { margin: 4px 0 10px; font-size: 17px; max-width: 60ch }
 .handmade-line b { color: var(--red) }
 .hm-badge { display: inline-block; margin: -4px 0 4px; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--red); color: var(--red); justify-self: start; width: fit-content }
+
+/* cart: country picker */
+.ship-to { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 15px var(--mono) }
+.ship-to select { min-width: 0; max-width: 65%; font: 500 16px var(--body); padding: 8px 10px; border-radius: 8px; border: 2px solid var(--line); background: var(--paper); color: var(--ink) }
+.ship-note { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-soft) }
+/* "Do you ship to me?" line on the shop, product and custom pages */
+.place { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 14px 0; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; font-size: 15px; line-height: 1.4 }
+.place.etsy, .place.no { border-color: var(--red) }
+.place a { color: var(--red) }
+.place label { position: relative; font: 500 12px/1.4 var(--mono); color: var(--ink-soft); text-decoration: underline; padding: 6px 0; cursor: pointer }
+.place label select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer }
+.place label:focus-within { outline: 2px solid var(--red); outline-offset: 2px }
