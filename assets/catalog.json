@@ -75,7 +75,7 @@
   "items": {
     "mf-stamp": {
       "name": "Middle Finger Mini Stamp",
-      "price": 39,
+      "price": 49,
       "sale": true,
       "kind": "product",
       "box": true,
@@ -83,7 +83,7 @@
     },
     "mf-kit": {
       "name": "Middle Finger Mini Stamp Kit",
-      "price": 48,
+      "price": 58,
       "sale": true,
       "kind": "product",
       "box": true,
