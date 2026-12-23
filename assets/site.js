@@ -276,7 +276,7 @@ function placeText(sku) {
   const c = shipTo(), k = shipKind(), n = CAT.shipping?.intl || {}, it = sku && (CAT.items[sku] || uniqueItem(sku)), at = esc(inCountry(c));
   if (k === "us") return "<b>Free US shipping</b>";
   if (it?.usOnly) return `<b>US only.</b> I can't ship this piece to ${at}.`;
-  if (k === "intl") return `<b>Ships to ${at}</b> · flat ${money(n.flat)} per order`;
+  if (k === "intl") return `<b>Ships to ${at}</b> · ${money(n.flat)} shipping per order`;
   if (k === "etsy") {
     if (it?.noEtsy) return `<b>Not available in ${at} yet.</b>`;
     return `<b>Shopping from ${at}?</b> Order from my <a href="${esc(n.etsyUrl)}" target="_blank" rel="noopener">Etsy shop →</a>`;
