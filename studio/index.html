@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Studio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=1797994983">
+<link rel="stylesheet" href="../assets/style.css?v=1797995719">
 <style>
   body { min-height: 100vh }
   .st { max-width: 560px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 60px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 18px }
@@ -91,6 +91,7 @@ function render(d) {
     ${statsBox(d.stats)}
     <section class="box"><h2>Recent</h2>
       <ul class="list">${d.log.length ? d.log.map(x => `<li><span>${NAMES[x.g] || x.g} ${x.d > 0 ? "+1" : "−1"} → ${x.n}</span><span>${when(x.t)}</span></li>`).join("") : "<li>Nothing yet</li>"}</ul></section>
+    ${countryBox(d.waitlist)}
     <section class="box"><h2>Waitlist <span class="pill">${d.waitlist.length}</span></h2>
       <ul class="list">${d.waitlist.length ? d.waitlist.map(x => `<li><span>${esc(x.email)}</span><span>${esc(x.product)} · ${when(x.t)}</span></li>`).join("") : "<li>No one yet</li>"}</ul>
       ${d.waitlist.length ? `<button class="undo" id="copy" type="button">Copy all emails</button>` : ""}</section>`;
@@ -101,6 +102,14 @@ function render(d) {
     const text = [...new Set(d.waitlist.map(x => x.email))].join(", ");
     navigator.clipboard?.writeText(text).then(() => say("Emails copied"), () => say(text));
   });
+}
+// People who asked to be told when the shop ships to their country, counted per country (one email counts once).
+function countryBox(list) {
+  const by = {};
+  for (const x of list) if (/^Ship to: /.test(x.product)) { const c = x.product.slice(9).trim(), k = c.toLowerCase(); (by[k] ||= { c, e: new Set() }).e.add(x.email.toLowerCase()); }
+  const rows = Object.values(by).sort((a, b) => b.e.size - a.e.size);
+  return `<section class="box"><h2>Countries asking <span class="pill">${rows.reduce((n, r) => n + r.e.size, 0)}</span></h2>
+    <ul class="list">${rows.length ? rows.map(r => `<li><span>${esc(r.c)}</span><span>${r.e.size}</span></li>`).join("") : "<li>No one yet</li>"}</ul></section>`;
 }
 // Visits report: anonymous counts from the shop (your own visits on this phone are not counted).
 function statsBox(s) {

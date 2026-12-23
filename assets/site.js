@@ -226,7 +226,8 @@ function blindTotals(cart) {
   return { n, total: bundles * b.bundlePrice + rest * b.each, full: n * b.each };
 }
 // Where the visitor is: the country they picked, else the one the checkout server sees, else US.
-// "us" free · "intl" flat price · "etsy" sold through Etsy (UK, EU) · "no" can't ship. Lists are in catalog.json.
+// "us" free · "intl" flat price · "etsy" sold through Etsy (UK, EU; only once etsyUrl is filled in) · "no" can't ship yet:
+// those visitors can leave their email, saved as "Ship to: <country>". Lists are in catalog.json.
 const SHIP_KEY = "sc_ship_to";
 let GEO = "";
 const isCountry = c => /^[A-Z]{2}$/.test(c || "") && !["XX", "T1"].includes(c);
@@ -251,7 +252,7 @@ function shipTo() {
 }
 function shipKind(c = shipTo()) {
   const n = CAT?.shipping?.intl;
-  return c === "US" ? "us" : n?.countries.includes(c) ? "intl" : n?.etsy?.includes(c) ? "etsy" : "no";
+  return c === "US" ? "us" : n?.countries.includes(c) ? "intl" : n?.etsyUrl && n.etsy?.includes(c) ? "etsy" : "no";
 }
 const REGION = new Intl.DisplayNames(["en"], { type: "region" });
 const countryName = c => { try { return c === "ZZ" ? "Another country" : c === "HK" ? "Hong Kong" : REGION.of(c); } catch (_) { return c; } };
@@ -264,9 +265,9 @@ const buyBtn = (sku, attr, cls = "btn") => canBuy(sku)
 function shipOptions() {
   const cur = shipTo(), n = CAT.shipping?.intl || {}, by = l => (l || []).map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
   const opt = ([c, t]) => `<option value="${c}"${c === cur ? " selected" : ""}>${esc(t)}</option>`;
-  const other = shipKind() === "no" && cur !== "ZZ" ? [[cur, countryName(cur)]] : [];
+  const soon = n.etsyUrl ? [] : n.etsy || [], other = by([...new Set([...soon, ...(shipKind() === "no" && cur !== "ZZ" ? [cur] : [])])]);
   return opt(["US", "United States"]) + `<optgroup label="Ships internationally">${by(n.countries).map(opt).join("")}</optgroup>
-    <optgroup label="Through Etsy">${by(n.etsy).map(opt).join("")}</optgroup>
+    ${n.etsyUrl ? `<optgroup label="Through Etsy">${by(n.etsy).map(opt).join("")}</optgroup>` : ""}
     <optgroup label="Not available yet">${[...other, ["ZZ", "Another country"]].map(opt).join("")}</optgroup>`;
 }
 function shipSelect() { return `<label class="ship-to"><span>Ship to</span><select id="ship-to">${shipOptions()}</select></label>`; }
@@ -278,14 +279,34 @@ function placeText(sku) {
   if (k === "intl") return `<b>Ships to ${at}</b> · flat ${money(n.flat)} per order`;
   if (k === "etsy") {
     if (it?.noEtsy) return `<b>Not available in ${at} yet.</b>`;
-    return n.etsyUrl ? `<b>Shopping from ${at}?</b> Order from my <a href="${esc(n.etsyUrl)}" target="_blank" rel="noopener">Etsy shop →</a>` : `<b>Shopping from ${at}?</b> I can't ship there from this site. Coming to my Etsy soon.`;
+    return `<b>Shopping from ${at}?</b> Order from my <a href="${esc(n.etsyUrl)}" target="_blank" rel="noopener">Etsy shop →</a>`;
   }
   return `<b>Sorry, I can't ship to ${at} yet.</b>`;
+}
+// "Tell me when you ship here": email + country (typed in when it is "Another country").
+const WAIT_KEY = "sc_ship_wait";
+function shipWait() {
+  if (shipKind() !== "no" || !CHECKOUT_URL) return "";
+  const c = shipTo(); let done = ""; try { done = localStorage.getItem(WAIT_KEY) || ""; } catch (_) {}
+  if (c !== "ZZ" && done.split(",").includes(c)) return `<p class="wait-done"><b>You're on the list!</b> I'll email you when I can ship to ${esc(inCountry(c))}.</p>`;
+  return `<div class="ship-wait"><p>Leave your email and I'll tell you when I can. I'll only use it for this.</p>
+    <form class="notify" data-notify><input type="email" required placeholder="you@email.com" aria-label="Your email" autocomplete="email">${c === "ZZ" ? `<input type="text" name="country" required maxlength="50" placeholder="Your country" aria-label="Your country" autocomplete="country-name">` : ""}<button class="btn small" type="submit">Tell me</button></form>
+    <p class="hint" data-notify-msg></p></div>`;
+}
+function wireShipWait(root) {
+  if (!root.querySelector(".ship-wait")) return;
+  const c = shipTo();
+  wireNotify(root.querySelector(".ship-wait"), f => "Ship to: " + (c === "ZZ" ? f.querySelector("[name=country]").value.trim() : countryName(c)),
+    "I'll email you when I can ship there.", () => {
+      root.querySelector(".ship-wait p").remove();
+      try { localStorage.setItem(WAIT_KEY, [...new Set([...(localStorage.getItem(WAIT_KEY) || "").split(","), c])].filter(Boolean).join(",")); } catch (_) {}
+    });
 }
 function renderPlace() {
   document.querySelectorAll("[data-place]").forEach(el => {
     el.className = "place " + shipKind();
-    el.innerHTML = `<span>${placeText(el.dataset.place)}</span><label>Change country<select aria-label="Change country">${shipOptions()}</select></label>`;
+    el.innerHTML = `<span>${placeText(el.dataset.place)}</span><label>Change country<select aria-label="Change country">${shipOptions()}</select></label>${shipWait()}`;
+    wireShipWait(el);
     el.querySelector("select").addEventListener("change", e => setPlace(e.target.value));
   });
   const list = $("#ship-list");
@@ -419,7 +440,7 @@ function renderDrawer() {
     ${t.save > 0 ? `<div class="sum save"><span>You save</span><span>−${money(t.save)}</span></div>` : ""}
     ${shipSelect()}
     <div class="sum"><span>Shipping</span><span>${t.away ? "Not available" : t.ship ? money(t.ship) : "Free"}</span></div>
-    ${t.away ? `<p class="ship-note">${placeText(cart.every(l => CAT.items[l.sku]?.noEtsy) ? cart[0].sku : "")}</p>` : t.intl ? `<p class="ship-note">Your country may charge import duty or tax on delivery. That part is paid by you.</p>` : ""}
+    ${t.away ? `<p class="ship-note">${placeText(cart.every(l => CAT.items[l.sku]?.noEtsy) ? cart[0].sku : "")}</p>${shipWait()}` : t.intl ? `<p class="ship-note">Your country may charge import duty or tax on delivery. That part is paid by you.</p>` : ""}
     ${t.onlyBlind && !t.away ? `<p class="hint" style="margin:0">Blind boxes ship together with another item. Add any print or stamp to check out.</p>` : ""}
     ${t.blocked.length ? `<p class="hint" style="margin:0">I can't ship this to your country yet: ${esc(t.blocked.join(", "))}. Please remove it to check out.</p>` : ""}
     ${t.ship && !t.intl ? `<p class="hint" style="margin:0">Add ${money(t.toFree)} more for free US shipping</p>${addOns(cart)}` : ""}
@@ -430,6 +451,7 @@ function renderDrawer() {
   body.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => setQty(+b.dataset.rm, 0)));
   [body, foot].forEach(el => el.querySelectorAll("[data-add-blind]").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.addBlind))));
   $("#checkout")?.addEventListener("click", checkout);
+  wireShipWait(foot);
   $("#ship-to")?.addEventListener("change", e => setPlace(e.target.value));
 }
 async function checkout() {
@@ -589,15 +611,16 @@ function renderProduct() {
   renderPlace();
 }
 // Waitlist form shown when stamps are paused: saves the email with the checkout server.
-function wireNotify(root, product, done = "I'll email you when they're back.") {
+function wireNotify(root, product, done = "I'll email you when they're back.", saved) {
   const f = root.querySelector("[data-notify]"), msg = root.querySelector("[data-notify-msg]");
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const btn = f.querySelector("button"); btn.disabled = true; msg.textContent = "";
     try {
-      const r = await fetch(CHECKOUT_URL.replace(/\/$/, "") + "/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: f.querySelector("input").value, product }) });
+      const r = await fetch(CHECKOUT_URL.replace(/\/$/, "") + "/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: f.querySelector("input").value, product: typeof product === "function" ? product(f) : product }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || "");
+      saved?.();
       f.outerHTML = `<p class="stock-left"><b>You're on the list!</b> ${esc(done)}</p>`;
     } catch (err) { msg.textContent = err.message || "Something went wrong. Please DM @ci278ci."; btn.disabled = false; }
   });
